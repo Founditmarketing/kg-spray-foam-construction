@@ -34,30 +34,54 @@ import InsulationPage from './pages/services/Insulation';
 import RemodelPage from './pages/services/Remodel';
 import AboutPage from './pages/About';
 import ContactPage from './pages/Contact';
+import SafetyPage from './pages/Safety';
+import PrivacyPage from './pages/Privacy';
 
 // --- Components ---
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+      
+      // Check if we are viewing the About section (between Services and Contact)
+      const services = document.getElementById('services');
+      const contact = document.getElementById('contact');
+      
+      if (services && contact) {
+        const servicesRect = services.getBoundingClientRect();
+        const contactRect = contact.getBoundingClientRect();
+        
+        // Hide navbar when Services is mostly above the viewport and Contact is below
+        if (servicesRect.bottom < 80 && contactRect.top > 80) {
+          setIsHidden(true);
+        } else {
+          setIsHidden(false);
+        }
+      } else {
+        setIsHidden(false);
+      }
+    };
+    
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const services = [
-    { title: 'Spray Foam', path: '/services/spray-foam' },
-    { title: 'New Build', path: '/services/new-build' },
-    { title: 'Insulation', path: '/services/insulation' },
-    { title: 'Remodel', path: '/services/remodel' },
+    { title: 'SPRAY FOAM', path: '/services/spray-foam' },
+    { title: 'INSULATION', path: '/services/insulation' },
+    { title: 'REMODEL', path: '/services/remodel' },
+    { title: 'NEW CONSTRUCTION', path: '/services/new-build' },
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 h-24 flex items-center ${isScrolled ? 'bg-brand-dark/80 backdrop-blur-xl border-b border-white/5' : 'bg-transparent'}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 h-24 flex items-center ${isScrolled ? 'bg-brand-dark/80 backdrop-blur-xl border-b border-white/5' : 'bg-transparent'} ${isHidden ? '-translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100 pointer-events-auto'}`}>
       <div className="max-w-[1440px] h-full mx-auto px-6 md:px-12 w-full flex justify-between items-center">
         <Link to="/" className="flex flex-col group">
           <span className="text-xl md:text-2xl font-display font-black tracking-tighter leading-none text-white uppercase group-hover:text-red-500 transition-colors">
@@ -211,8 +235,8 @@ const Footer = () => (
         <p className="text-slate-600 text-[10px] uppercase font-black tracking-[0.3em]">© 2024 KG Construction Inc.</p>
         <div className="flex gap-12">
           <a href="https://www.facebook.com/people/KG-Spray-Foam-and-Construction-Inc/61588278316073/" target="_blank" rel="noopener noreferrer" className="text-slate-600 hover:text-red-500 transition-colors text-[10px] font-black uppercase tracking-[0.3em]">Facebook</a>
-          <a href="#" className="text-slate-600 hover:text-red-500 transition-colors text-[10px] font-black uppercase tracking-[0.3em]">Safety Standards</a>
-          <a href="#" className="text-slate-600 hover:text-red-500 transition-colors text-[10px] font-black uppercase tracking-[0.3em]">Privacy</a>
+          <Link to="/safety" className="text-slate-600 hover:text-red-500 transition-colors text-[10px] font-black uppercase tracking-[0.3em]">Safety Standards</Link>
+          <Link to="/privacy" className="text-slate-600 hover:text-red-500 transition-colors text-[10px] font-black uppercase tracking-[0.3em]">Privacy</Link>
         </div>
       </div>
     </div>
@@ -236,6 +260,8 @@ function AppContent() {
           <Route path="/services/remodel" element={<RemodelPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/safety" element={<SafetyPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
         </Routes>
       </div>
       {!isContactPage && <Footer />}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Phone, Mail, MapPin, Send, MessageSquare, Clock, Globe } from 'lucide-react';
 
@@ -14,6 +14,10 @@ const ContactInfoCard = ({ icon: Icon, title, content, subContent }: { icon: any
 );
 
 const ContactPage = () => {
+  const [mapQuery, setMapQuery] = useState("1410 Lick St, Moravia, NY 13118");
+  const [mapZoom, setMapZoom] = useState("13");
+  const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=&z=${mapZoom}&ie=UTF8&iwloc=&output=embed`;
+
   return (
     <div className="bg-brand-dark min-h-screen text-white pt-24">
       {/* Main Content Split */}
@@ -140,9 +144,9 @@ const ContactPage = () => {
             />
           </div>
 
-          <div className="flex-1 min-h-[450px] lg:min-h-0 relative grayscale brightness-50 contrast-125 border-t lg:border-t-0 lg:border-l border-white/5">
+          <div className="flex-1 min-h-[450px] lg:min-h-0 relative grayscale brightness-75 contrast-125 hover:grayscale-0 hover:brightness-100 hover:contrast-100 transition-all duration-700 border-t lg:border-t-0 lg:border-l border-white/5">
             <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m13!1d2938.868770414!2d-76.416805!3d42.716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d0c7f7f7f7f7f7%3A0x7f7f7f7f7f7f7f7f!2s1410%20Lick%20St%2C%20Moravia%2C%20NY%2013118!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" 
+              src={mapUrl} 
               width="100%" 
               height="100%" 
               style={{ border: 0 }} 
@@ -151,14 +155,31 @@ const ContactPage = () => {
               referrerPolicy="no-referrer-when-downgrade"
               title="KG Construction Location"
             />
-            <div className="absolute top-8 right-8 bg-brand-dark/90 backdrop-blur-md p-6 border border-white/10 max-w-[200px]">
-              <div className="flex items-center gap-3 mb-4">
-                <Globe className="text-red-500" size={16} />
-                <span className="text-[10px] font-black uppercase tracking-widest text-white">Service Area</span>
+            <div className="absolute top-8 right-8 bg-brand-dark/90 backdrop-blur-md p-6 border border-white/10 max-w-[280px] z-10 shadow-2xl">
+              <div 
+                className="flex items-center gap-3 mb-4 cursor-pointer group"
+                onClick={() => { setMapQuery('Central New York'); setMapZoom('8'); }}
+              >
+                <Globe className="text-red-500 group-hover:rotate-180 transition-transform duration-700" size={16} />
+                <span className="text-[10px] font-black uppercase tracking-widest text-white group-hover:text-red-500 transition-colors">Service Area</span>
               </div>
-              <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest leading-loose">
-                Cayuga, Cortland, Tompkins, Onondaga Counties
-              </p>
+              <div className="flex flex-wrap gap-2">
+                {['Cayuga', 'Cortland', 'Tompkins', 'Onondaga'].map(county => (
+                  <button 
+                    key={county}
+                    onClick={() => { setMapQuery(`${county} County, NY`); setMapZoom('10'); }}
+                    className="text-[10px] text-slate-400 font-bold uppercase tracking-widest hover:text-white hover:bg-red-600/20 px-3 py-1.5 transition-colors border border-transparent hover:border-red-500/30"
+                  >
+                    {county}
+                  </button>
+                ))}
+                <button 
+                  onClick={() => { setMapQuery('1410 Lick St, Moravia, NY 13118'); setMapZoom('13'); }}
+                  className="text-[10px] text-red-500 font-bold uppercase tracking-widest hover:text-white px-3 py-1.5 transition-colors w-full text-left mt-2 border border-transparent hover:border-red-500/30 hover:bg-red-600/20"
+                >
+                  Return to HQ
+                </button>
+              </div>
             </div>
           </div>
         </div>

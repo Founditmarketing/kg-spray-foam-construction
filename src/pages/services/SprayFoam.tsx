@@ -61,7 +61,7 @@ const SprayFoam = () => {
           >
             <div className="absolute inset-0 bg-red-600/10 blur-[120px] -z-10"></div>
             <img 
-              src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=2669&auto=format&fit=crop" 
+              src="/spray%20foam.png" 
               alt="Spray Foam Detail" 
               className="w-full h-full object-cover grayscale brightness-50 contrast-125 border border-white/10"
               referrerPolicy="no-referrer"
