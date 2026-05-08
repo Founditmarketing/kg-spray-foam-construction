@@ -63,7 +63,7 @@ const SprayFoam = () => {
             <img 
               src="/spray%20foam.png" 
               alt="Spray Foam Detail" 
-              className="w-full h-full object-cover grayscale brightness-50 contrast-125 border border-white/10"
+              className="w-full h-full object-cover grayscale brightness-50 contrast-125 hover:grayscale-[0.1] hover:brightness-90 transition-all duration-700 border border-white/10"
               referrerPolicy="no-referrer"
             />
             <div className="absolute top-12 right-12 text-[10px] font-black text-white/20 uppercase tracking-[1em] [writing-mode:vertical-lr]">EFFICIENCY 40%</div>

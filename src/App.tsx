@@ -83,11 +83,8 @@ const Navbar = () => {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 h-24 flex items-center ${isScrolled ? 'bg-brand-dark/80 backdrop-blur-xl border-b border-white/5' : 'bg-transparent'} ${isHidden ? '-translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100 pointer-events-auto'}`}>
       <div className="max-w-[1440px] h-full mx-auto px-6 md:px-12 w-full flex justify-between items-center">
-        <Link to="/" className="flex flex-col group">
-          <span className="text-xl md:text-2xl font-display font-black tracking-tighter leading-none text-white uppercase group-hover:text-red-500 transition-colors">
-            KG SPRAY FOAM <span className="text-red-600">&</span>
-          </span>
-          <span className="text-[8px] font-black tracking-[0.4em] text-white opacity-40 uppercase">Construction Inc.</span>
+        <Link to="/" className="h-16 flex items-center shrink-0 mr-8">
+          <img src="/new-logo-black.jpeg" alt="KG Spray Foam & Construction" className="h-full object-contain" />
         </Link>
 
         {/* Desktop Nav */}
@@ -207,13 +204,28 @@ const ScrollToTop = () => {
 
 const Footer = () => (
   <footer className="bg-brand-dark py-24 border-t border-white/5 relative overflow-hidden">
-    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_0%,_rgba(204,0,0,0.03)_0%,_transparent_70%)]"></div>
+    <div className="absolute inset-0 pointer-events-none">
+      <img 
+        src="/spray-foam-footer.png" 
+        alt="" 
+        className="w-full h-full object-cover grayscale brightness-50 contrast-125 opacity-70"
+      />
+      <div className="absolute inset-0 bg-brand-dark/50"></div>
+    </div>
+    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_0%,_rgba(204,0,0,0.05)_0%,_transparent_70%)] pointer-events-none"></div>
     <div className="max-w-7xl mx-auto px-6 lg:px-12 text-center flex flex-col items-center relative z-10">
-      <div className="mb-16">
-        <div className="text-4xl md:text-5xl font-display font-black tracking-tighter text-white uppercase mb-3">
-          KG SPRAY FOAM <span className="text-red-600">&</span>
-        </div>
-        <div className="text-[10px] font-black text-slate-500 tracking-[0.6em] uppercase">Construction Inc.</div>
+      <div className="mb-16 flex justify-center">
+        <Link to="/">
+          <img 
+            src="/new-logo-black.jpeg" 
+            alt="KG Spray Foam & Construction" 
+            className="h-24 md:h-32 object-contain" 
+            style={{ 
+              WebkitMaskImage: 'radial-gradient(ellipse at center, black 50%, transparent 80%)',
+              maskImage: 'radial-gradient(ellipse at center, black 50%, transparent 80%)'
+            }}
+          />
+        </Link>
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-16 mb-24 w-full max-w-4xl">

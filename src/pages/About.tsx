@@ -17,10 +17,10 @@ const AboutPage = () => {
   return (
     <div className="bg-brand-dark min-h-screen text-white pt-24">
       {/* Cinematic Hero */}
-      <section className="relative h-[70vh] flex items-center overflow-hidden">
+      <section className="relative h-[55vh] md:h-[60vh] flex items-center overflow-hidden">
         <div className="absolute inset-0">
           <img 
-            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2670&auto=format&fit=crop" 
+            src="/about.png" 
             alt="Craftsmanship" 
             className="w-full h-full object-cover grayscale brightness-[0.2] contrast-125"
             referrerPolicy="no-referrer"
@@ -56,9 +56,9 @@ const AboutPage = () => {
       </section>
 
       {/* Philosophy Section */}
-      <section className="py-32 border-t border-white/5">
+      <section className="py-16 lg:py-24 border-t border-white/5">
         <div className="container mx-auto px-6 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-24 items-center">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-12">
               <div>
                 <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-red-500 mb-6">Our DNA</h2>
@@ -83,9 +83,9 @@ const AboutPage = () => {
             <div className="relative">
               <div className="absolute -inset-4 border border-red-600/20 translate-x-8 translate-y-8"></div>
               <img 
-                src="https://images.unsplash.com/photo-1541888946425-d81bb19480c5?q=80&w=2670&auto=format&fit=crop" 
+                src="/about.png" 
                 alt="Construction Site" 
-                className="relative z-10 w-full h-[600px] object-cover grayscale brightness-50 contrast-125 transition-all hover:grayscale-0 duration-700"
+                className="relative z-10 w-full h-[600px] object-cover grayscale brightness-50 contrast-125 transition-all hover:grayscale-[0.1] hover:brightness-90 duration-700"
                 referrerPolicy="no-referrer"
               />
             </div>
@@ -94,9 +94,9 @@ const AboutPage = () => {
       </section>
 
       {/* Values Grid */}
-      <section className="py-32 bg-brand-gray/20">
+      <section className="py-16 lg:py-24 bg-brand-gray/20">
         <div className="container mx-auto px-6 lg:px-12">
-          <div className="text-center max-w-3xl mx-auto mb-24">
+          <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-red-500 mb-8">The Pillars</h2>
             <h3 className="text-4xl md:text-6xl font-display font-black text-white tracking-tighter uppercase mb-8">
               How We Build <br/> <span className="italic text-red-600">Differently.</span>
@@ -129,14 +129,14 @@ const AboutPage = () => {
       </section>
 
       {/* Call to Action */}
-      <section className="py-32 bg-red-600 relative overflow-hidden group">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1503387762-592dea58ef23?q=80&w=2678&auto=format&fit=crop')] opacity-10 grayscale mix-blend-overlay group-hover:scale-105 transition-transform duration-1000"></div>
+      <section className="py-16 lg:py-24 bg-red-600 relative overflow-hidden group">
+        <div className="absolute inset-0 bg-[url('/about.png')] bg-cover bg-center opacity-10 grayscale mix-blend-overlay group-hover:scale-105 transition-transform duration-1000"></div>
         <div className="container mx-auto px-6 lg:px-12 text-center relative z-10">
           <h2 className="text-5xl md:text-7xl font-display font-black text-white tracking-tighter uppercase mb-12">
             Ready to Build <br/> <span className="text-brand-dark">With Precision?</span>
           </h2>
           <Link 
-            to="/#contact" 
+            to="/contact" 
             className="inline-flex items-center gap-4 bg-brand-dark text-white px-12 py-6 text-xs font-black uppercase tracking-[0.4em] hover:bg-white hover:text-brand-dark transition-all duration-300"
           >
             Request Site Walk-through <ArrowRight size={16} />

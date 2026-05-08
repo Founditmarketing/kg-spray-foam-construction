@@ -16,20 +16,26 @@ import {
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Link } from 'react-router-dom';
 
-const ServiceCardTheme = ({ title, description, path, accentColor = 'bg-red-600' }: { title: string, description: string, path: string, accentColor?: string }) => (
-  <Link to={path} className="bg-brand-gray/50 p-8 border border-white/5 group hover:border-red-500/50 transition-all duration-500 block hover:bg-white/80 backdrop-blur-sm">
-    <motion.div 
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      viewport={{ once: true }}
-      style={{ originX: 0 }}
-      className={`w-12 h-1 ${accentColor} mb-6 group-hover:w-full transition-all duration-700`}
-    ></motion.div>
-    <h3 className="font-display font-black text-lg uppercase tracking-tight mb-3 text-white group-hover:text-brand-dark transition-colors duration-500">{title}</h3>
-    <p className="text-sm text-slate-400 leading-relaxed font-medium mb-6 group-hover:text-slate-600 transition-colors duration-500">{description}</p>
-    <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] text-red-500 group-hover:translate-x-2 transition-transform duration-300">
-      EXPLORE SERVICE <ArrowRight size={14} />
+const ServiceCardTheme = ({ title, description, path, imageSrc, accentColor = 'bg-red-600' }: { title: string, description: string, path: string, imageSrc: string, accentColor?: string }) => (
+  <Link to={path} className="relative overflow-hidden bg-brand-gray/50 p-8 border border-white/5 group hover:border-red-500/50 transition-all duration-500 block backdrop-blur-sm">
+    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-0">
+      <img src={imageSrc} alt={title} className="w-full h-full object-cover grayscale brightness-50 contrast-125 group-hover:scale-105 transition-transform duration-700" />
+      <div className="absolute inset-0 bg-brand-dark/60"></div>
+    </div>
+    <div className="relative z-10">
+      <motion.div 
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        viewport={{ once: true }}
+        style={{ originX: 0 }}
+        className={`w-12 h-1 ${accentColor} mb-6 group-hover:w-full transition-all duration-700`}
+      ></motion.div>
+      <h3 className="font-display font-black text-lg uppercase tracking-tight mb-3 text-white transition-colors duration-500 drop-shadow-md">{title}</h3>
+      <p className="text-sm text-slate-400 leading-relaxed font-medium mb-6 group-hover:text-slate-300 transition-colors duration-500 drop-shadow-md">{description}</p>
+      <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] text-red-500 group-hover:translate-x-2 transition-transform duration-300">
+        EXPLORE SERVICE <ArrowRight size={14} />
+      </div>
     </div>
   </Link>
 );
@@ -106,8 +112,8 @@ const HomePage = () => {
                     <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
                     <span className="absolute inset-0 flex items-center justify-center text-brand-dark font-black translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-20">Get Your Estimate</span>
                   </a>
-                  <a href="#services" className="border-2 border-white/20 text-white px-12 py-6 text-xs font-black uppercase tracking-[0.3em] hover:bg-white hover:text-brand-dark transition-all duration-300">
-                    View Portfolio
+                  <a href="tel:3155150939" className="border-2 border-white/20 text-white px-12 py-6 text-xs font-black uppercase tracking-[0.3em] hover:bg-white hover:text-brand-dark transition-all duration-300 text-center">
+                    Call Now
                   </a>
                 </div>
               </motion.div>
@@ -176,7 +182,7 @@ const HomePage = () => {
                     style={{ y: aboutImageY }}
                     src="/spray%20foam%202.jpg" 
                     alt="KG Spray Foam Installation"
-                    className="absolute inset-0 w-full h-full object-cover grayscale brightness-50 contrast-125 scale-[1.3]"
+                    className="absolute inset-0 w-full h-full object-cover grayscale brightness-50 contrast-125 scale-[1.3] hover:grayscale-[0.1] hover:brightness-90 transition-all duration-700"
                   />
                   <div className="absolute inset-0 bg-brand-dark/20 pointer-events-none"></div>
                   <div className="absolute bottom-12 right-12 text-right pointer-events-none">
@@ -233,22 +239,26 @@ const HomePage = () => {
                     title="SPRAY FOAM" 
                     description="Closed and open cell systems designed to eliminate air infiltration for life."
                     path="/services/spray-foam"
+                    imageSrc="/spray%20foam.png"
                     accentColor="bg-red-600"
                   />
                   <ServiceCardTheme 
                     title="INSULATION" 
                     description="Update existing properties to modern efficiency standards with expert sealing."
                     path="/services/insulation"
+                    imageSrc="/insulation.png"
                   />
                   <ServiceCardTheme 
                     title="REMODEL" 
                     description="Structural remodeling that transforms spaces while improving thermal comfort."
                     path="/services/remodel"
+                    imageSrc="/remodel.png"
                   />
                   <ServiceCardTheme 
                     title="NEW CONSTRUCTION" 
                     description="Modern framing and structural solutions focused on energy-first principles."
                     path="/services/new-build"
+                    imageSrc="/new%20construction.png"
                   />
                 </div>
               </div>

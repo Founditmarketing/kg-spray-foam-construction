@@ -61,9 +61,9 @@ const NewBuild = () => {
           >
             <div className="absolute inset-0 bg-red-600/10 blur-[120px] -z-10"></div>
             <img 
-              src="https://images.unsplash.com/photo-1541888946425-d81bb19480c5?q=80&w=2670&auto=format&fit=crop" 
+              src="/new%20construction.png" 
               alt="Modern Build Detail" 
-              className="w-full h-full object-cover grayscale brightness-50 contrast-125 border border-white/10"
+              className="w-full h-full object-cover grayscale brightness-50 contrast-125 hover:grayscale-[0.1] hover:brightness-90 transition-all duration-700 border border-white/10"
               referrerPolicy="no-referrer"
             />
             <div className="absolute top-12 right-12 text-[10px] font-black text-white/20 uppercase tracking-[1em] [writing-mode:vertical-lr]">PRECISION BUILD</div>
