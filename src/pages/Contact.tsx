@@ -121,7 +121,7 @@ const ContactPage = () => {
             <ContactInfoCard 
               icon={Phone}
               title="Call Kevin"
-              content="(315) 515-0939"
+              content="(315) 237-1759"
               subContent="Direct project line"
             />
             <ContactInfoCard 
@@ -193,7 +193,7 @@ const ContactPage = () => {
         </div>
         <div className="flex gap-8">
           <a href="https://www.facebook.com/people/KG-Spray-Foam-and-Construction-Inc/61588278316073/" target="_blank" rel="noopener noreferrer" className="text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-red-500 transition-colors">Facebook</a>
-          <a href="tel:3155150939" className="text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-red-500 transition-colors">Contact</a>
+          <a href="tel:3152371759" className="text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-red-500 transition-colors">Contact</a>
         </div>
       </div>
     </div>

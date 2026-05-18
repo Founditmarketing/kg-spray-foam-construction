@@ -131,11 +131,11 @@ const Navbar = () => {
           
           <div className="flex items-center gap-6">
             <div className="h-8 w-px bg-white/10"></div>
-            <a href="tel:3155150939" className="flex items-center gap-3 text-white group text-[10px] font-black tracking-widest uppercase">
+            <a href="tel:3152371759" className="flex items-center gap-3 text-white group text-[10px] font-black tracking-widest uppercase">
               <div className="w-10 h-10 bg-red-600 flex items-center justify-center group-hover:bg-white transition-colors">
                 <Phone size={16} className="group-hover:text-brand-dark transition-colors" />
               </div>
-              <span>(315) 515-0939</span>
+              <span>(315) 237-1759</span>
             </a>
           </div>
         </div>
@@ -168,8 +168,8 @@ const Navbar = () => {
               </div>
               <Link to="/about" onClick={() => setIsMobileMenuOpen(false)}>About</Link>
               <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)}>Contact</Link>
-              <a href="tel:3155150939" className="flex items-center gap-4 text-red-500 font-black pt-6 border-t border-white/5">
-                <Phone size={20} /> (315) 515-0939
+              <a href="tel:3152371759" className="flex items-center gap-4 text-red-500 font-black pt-6 border-t border-white/5">
+                <Phone size={20} /> (315) 237-1759
               </a>
             </div>
           </motion.div>
@@ -235,7 +235,7 @@ const Footer = () => (
         </div>
         <div className="text-center group cursor-pointer">
           <div className="text-[10px] font-black text-red-500 uppercase tracking-[0.4em] mb-6 group-hover:text-white transition-colors">Direct</div>
-          <a href="tel:3155150939" className="text-white font-bold opacity-60 text-sm hover:opacity-100 transition-all block">(315) 515-0939</a>
+          <a href="tel:3152371759" className="text-white font-bold opacity-60 text-sm hover:opacity-100 transition-all block">(315) 237-1759</a>
         </div>
         <div className="text-center group cursor-pointer">
           <div className="text-[10px] font-black text-red-500 uppercase tracking-[0.4em] mb-6 group-hover:text-white transition-colors">Digital</div>

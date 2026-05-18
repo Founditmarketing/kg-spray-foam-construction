@@ -112,7 +112,7 @@ const HomePage = () => {
                     <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
                     <span className="absolute inset-0 flex items-center justify-center text-brand-dark font-black translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-20">Get Your Estimate</span>
                   </a>
-                  <a href="tel:3155150939" className="border-2 border-white/20 text-white px-12 py-6 text-xs font-black uppercase tracking-[0.3em] hover:bg-white hover:text-brand-dark transition-all duration-300 text-center">
+                  <a href="tel:3152371759" className="border-2 border-white/20 text-white px-12 py-6 text-xs font-black uppercase tracking-[0.3em] hover:bg-white hover:text-brand-dark transition-all duration-300 text-center">
                     Call Now
                   </a>
                 </div>
